@@ -1,0 +1,47 @@
+import random
+
+def check_winner(comp, user):
+    # Returns 1 if user wins, -1 if computer wins, 0 for draw
+    if comp == user:
+        return 0
+    
+    # Win conditions for the user
+    if (user == 's' and comp == 'w') or \
+       (user == 'w' and comp == 'g') or \
+       (user == 'g' and comp == 's'):
+        return 1
+    
+    # If it's not a draw and the user didn't win, the computer won
+    return -1
+
+# Game Setup
+choices = {'s': 'Snake', 'w': 'Water', 'g': 'Gun'}
+print("--- Welcome to Snake Water Gun! ---")
+
+while True:
+    # Computer makes a choice
+    comp_choice = random.choice(['s', 'w', 'g'])
+    
+    # User input
+    user_input = input("\nEnter s for Snake, w for Water, g for Gun (or 'q' to quit): ").lower()
+    
+    if user_input == 'q':
+        print("Thanks for playing!")
+        break
+        
+    if user_input not in choices:
+        print("Invalid input! Please choose s, w, or g.")
+        continue
+
+    # Determine result
+    print(f"Computer chose: {choices[comp_choice]}")
+    print(f"You chose: {choices[user_input]}")
+    
+    result = check_winner(comp_choice, user_input)
+    
+    if result == 0:
+        print("It's a Draw! 🤝")
+    elif result == 1:
+        print("Congratulations! You Win! 🎉")
+    else:
+        print("You Lose! Better luck next time. 💀")
